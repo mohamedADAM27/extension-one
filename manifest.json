@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Background Changer",
+  "version": "1.0.0",
+  "description": "Pick a color in the popup to change the current page background.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Set page background"
+  },
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
+
